@@ -2,7 +2,7 @@
 
 The following diagram is a detailed extension to the sequence diagram shown inside the README of this repository. It shows the whole identity verification process in depth.
 
-![](/assets/sequence-diagram-detailed.svg)
+![](https://github.com/somedotone/IdentityVerification/blob/master/assets/sequence-diagram-detailed.svg)
 
 The Identity Verification process consists of two mandatory \(Challenge Text, Verification\) and one optional \(Contract Information\) step.
 
