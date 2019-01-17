@@ -1,4 +1,4 @@
-# Technical Description
+## Overview
 
 The following diagram is a detailed extension to the sequence diagram shown inside the README of this repository. It shows the whole identity verification process in depth.
 
