@@ -10,7 +10,7 @@ The Identity Verification process consists of two mandatory \(Challenge Text, Ve
 
 ### infoRequest
 
-A user is able to get all relevant informations for the verification process by sending an information request message to the contract. The request message has to be embedded into a payment transaction and has to be loaded with at least the fee amount. This amount will then be used by the IdentityVerification contract to response to the request message. In case it is funded with more than the fee amount, the returning amount will be the send amount minus the transaction fees so that a user does not lose any money unintentionally.
+A user is able to get all relevant informations for the verification process by sending an information request message to the contract. The request message has to be embedded into a payment transaction and has to be loaded with at least the fee amount. This amount will then be used by the IdentityVerification contract to response to the request message. In case it is funded with more than the fee amount, the returning amount will be the send amount minus the transaction fees. Therefore a user does not lose any money unintentionally.
 
 The reason for this design in contrast to just send a message transaction and let the contract pay the response fee is to prevent a "DDOS" like attack where the contract could be running out of money. The same mechanism is used for the challenge text request message. In general all overpaid funds are going to be returned to the user in any cases \(Except if a user sends an attached message that does not trigger the contract\).
 
