@@ -18,31 +18,58 @@ If you don't want to rely on third party tools \(our IdentityVerificationClient 
    ![](./assets/infoRequest_manually.png)
 
     You will get a payment transaction returned including the overpaid amount \(if there is one\) and a public message containing the infoResponse message. \(See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description\)
+    
+    ![](./assets/returnedPayment.png)
 
-     ![](./assets/infoResponse_manually.png)
+    ![](./assets/infoResponse_manually.png)
 
 2. obtaining challenge text:  
    To obtain the challenge text, send a payment transaction with again at least the fee amount for the returning challengeTextResponse transaction. This time include the following message:  
    `{"contract":"IdentityVerification","params":{"accountRS":"<accountRS involved in verification>","resources":"<resource type>","type":"challengeTextRequest"}}`  
    Replace `<accountRS involved in verification>`  with the account address of the ardor account used for verification.  
    Also specify the online resource you want to post the token on by replacing the `<resource type>`. \(See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for available online resources\)  
+
+   ![](./assets/challengeTextRequest_manually.png)
+
    In response you will get a payment transaction \(including the overpaid price\) with the following encrypted response message:  
-   `{"signature":"<signature of challenge text>","challengeText":"<challenge text>","type":"challengeTextResponse"}` \(See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description \)  
+   `{"signature":"<signature of challenge text>","challengeText":"<challenge text>","type":"challengeTextResponse"}` (See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description )  
+
+   ![](./assets/challengeTextResponse_manually.png)
+
    store the message somewhere temporary.
 
 3. creating token:  
-   Use the challengeText value inside the previous stored challengeTextResponse message as token generation data and generate the token with the account specified in the challengeText. After generation, wrap the token with the following token tag `** Ardor Identity Verification Token **`. A valid token could look like this:  
+   Use the challengeText value inside the previous stored challengeTextResponse message as token generation data and generate the token with the account specified in the challengeText. 
+
+   ![](./assets/tokenGeneration_manually.png)
+   
+   After generation, wrap the token with the following token tag `** Ardor Identity Verification Token **`. A valid token could look like this:  
    \*\* Ardor Identity Verification Token \*\* a0fkjvcaofrhlboq0lsnpfvnpv8mudogm1353fl3vseug3ihtkv924kmugv7g1g1bel21tt6qkgan3hdcbl9qam8c542euca3dl1v06a8vn0d0fsjalr91vou8vhlc6pgf881r4vprn3uvsg8mpu5rharhpth643  
    \*\* Ardor Identity Verification Token \*\*
 
 4. posing the token:  
-   post the token publicly on the online resource you have specified. Store the url temporary.
+   post the token publicly on the online resource you have specified. 
+   
+   ![](./assets/tokenPasted_manually.png)
+
+   Store the url temporary.
 
 5. requesting verification:  
    Send a payment transaction with at least the verification price to the contract runner account. This transaction has to be send by the account specified in the challgengeTextRequest message. Include the following accountVerificationRequest message:  
    `{"contract":"IdentityVerification","params":{"signature":"<signature value from challengeTextResponse message>","challengeText":"<challenge text value from challengeTextResponse message>","type":"accountVerificationRequest","url":"<url of token>"}}`  
-   Replace `<signature value from challengeTextResponse message>`  with the signature and `<challenge text value from challengeTextResponse message>` with the challengeText value of the temporary stored challengeTextResponse message. Also replace `<url of token>`  with the temporary stored url.  
-   If the token could be claimed and everything went well, the contract runner attaches an account property with the name `idVerConChallengeText` appended by an index and the challenge text as value. If you've paid more then the price, you'll get a payment transaction including the overpaid price returned.
+   Replace `<signature value from challengeTextResponse message>`  with the signature and `<challenge text value from challengeTextResponse message>` with the challengeText value of the temporary stored challengeTextResponse message. Also replace `<url of token>`  with the temporary stored url.
+
+   ![](./assets/accountVerificationRequest_manually.png)
+
+   **Caution:** The accountVerificationRequest message shown in the image above was send encrypted. This gives a user the ability to annonymously verify his account. Of course this is not as meaningful as an unencrypted verification request where everybody can see the url, but maybe there are some use cases for annonymous account verification.
+
+   If the token could be claimed and everything went well, the contract runner attaches an account property with the name `idVerConChallengeText` appended by an index and the challenge text as value. 
+   
+   ![](./assets/accountPropertyTransaction_manually.png)
+
+   ![](./assets/accountProperty_manually.png)
+
+   If you've paid more then the price, you'll get a payment transaction including the overpaid price returned.
 
 ### 2. Using the IdentityVerificationClient tool for message and token creation
 
