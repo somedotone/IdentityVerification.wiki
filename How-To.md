@@ -6,23 +6,28 @@ You can interact with the IdentityVerification contract in three ways
 
 ## 1. Using Ardors official web interface only
 
-If you don't want to rely on third party tools \(our IdentityVerificationClient in this case\), you can got through the verification process by only using Ardors official web interface. If you don't run an own node, use Jeluridas official [testnet](https://testardor.jelurida.com/index.html) node or the one from [some.one](https://testardor.some.one/index.html). The following steps need to be done manually.
+If you don't want to rely on third party tools (our IdentityVerificationClient in this case), you can go through the verification process by only using Ardors official web interface. If you don't run an own node, use Jeluridas official [testnet](https://testardor.jelurida.com/index.html) node or the one from [some.one](https://testardor.some.one/index.html). The following steps need to be done manually.
 
 1. **(optional) gathering contract informations:**
    To gather contract informations, paste the following message string into the attached message field of a payment transaction:  
    `{"contract":"IdentityVerification","params":{"type":"infoRequest"}}`  
    Set the recipient to the contract runner account and send a payment transaction with at least the fee amount for the infoResponse message (see [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) why).
-   You will get a payment transaction returned including the overpaid amount \(if there is one\) and a public message containing the infoResponse message. \(See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description\)
+   You will get a payment transaction returned including the overpaid amount (if there is one\ and a public message containing the infoResponse message. (See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description)
    
    ![](./assets/infoRequest_manually.png)
+   sending info request
+   
    ![](./assets/returnedPayment.png)
+   getting challenge request
+
    ![](./assets/infoResponse_manually.png)
+   showing challenge response
 
 2. **obtaining challenge text:**
    To obtain the challenge text, send a payment transaction with again at least the fee amount for the returning challengeTextResponse transaction. This time include the following message:  
    `{"contract":"IdentityVerification","params":{"accountRS":"<accountRS involved in verification>","resources":"<resource type>","type":"challengeTextRequest"}}`  
    Replace `<accountRS involved in verification>`  with the account address of the ardor account used for verification.  
-   Also specify the online resource you want to post the token on by replacing the `<resource type>`. \(See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for available online resources\)  
+   Also specify the online resource you want to post the token on by replacing the `<resource type>`. (See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for available online resources)  
 
    ![](./assets/challengeTextRequest_manually.png)
 
