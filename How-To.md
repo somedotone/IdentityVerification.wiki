@@ -2,11 +2,9 @@
 
 You need accounts with linked public keys. Therefore an account must have at least one outgoing transaction.
 
-## Interacting with the contract
-
 You can interact with the IdentityVerification contract in three ways
 
-### 1. Using Ardors official web interface only
+## 1. Using Ardors official web interface only
 
 If you don't want to rely on third party tools \(our IdentityVerificationClient in this case\), you can got through the verification process by only using Ardors official web interface. If you don't run an own node, use Jeluridas official [testnet](https://testardor.jelurida.com/index.html) node or the one from [some.one](https://testardor.some.one/index.html). The following steps need to be done manually.
 
@@ -71,7 +69,7 @@ If you don't want to rely on third party tools \(our IdentityVerificationClient 
 
    If you've paid more then the price, you'll get a payment transaction including the overpaid price returned.
 
-### 2. Using the IdentityVerificationClient tool for message and token creation
+## 2. Using the IdentityVerificationClient tool for message and token creation
 
 This subsection will use the [client tool](https://github.com/somedotone/IdentityVerificationClient/releases/tag/v0.1.0) as it was submitted to Jelurida for the hackathon. All steps can be done with the advanced version, too.
 
@@ -102,7 +100,7 @@ This subsection will use the [client tool](https://github.com/somedotone/Identit
 
    Continue with step 5 of section 1.
 
-### 3. Using the IdentityVerificationClient tool for the whole verification process
+## 3. Using the IdentityVerificationClient tool for the whole verification process
 
 This subsection can only be done with the advanced [client tool](https://github.com/somedotone/IdentityVerificationClient/releases/tag/v0.9.2) version.
 
