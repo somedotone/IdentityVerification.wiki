@@ -15,13 +15,13 @@ If you don't want to rely on third party tools (our IdentityVerificationClient i
    You will get a payment transaction returned including the overpaid amount (if there is one\ and a public message containing the infoResponse message. (See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description)
    
    ![](./assets/infoRequest_manually.png)
-   sending info request
+   *sending info request*
    
    ![](./assets/returnedPayment.png)
-   getting challenge request
+   *getting challenge request*
 
    ![](./assets/infoResponse_manually.png)
-   showing challenge response
+   *showing challenge response*
 
 2. **obtaining challenge text:**
    To obtain the challenge text, send a payment transaction with again at least the fee amount for the returning challengeTextResponse transaction. This time include the following message:  
