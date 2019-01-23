@@ -13,7 +13,13 @@ If you don't want to rely on third party tools \(our IdentityVerificationClient 
 1. \(optional\) gathering contract informations:  
    To gather contract informations, paste the following message string into the attached message field of a payment transaction:  
    `{"contract":"IdentityVerification","params":{"type":"infoRequest"}}`  
-   Set the recipient to the contract runner account and send a payment transaction with at least the fee amount for the infoResponse message \(see technical description why\). You will get a payment transaction returned including the overpaid amount \(if there is one\) and a public message containing the infoResponse message. \(See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description\)
+   Set the recipient to the contract runner account and send a payment transaction with at least the fee amount for the infoResponse message (see [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) why).
+
+   ![](./assets/infoRequest_manually.png)
+
+    You will get a payment transaction returned including the overpaid amount \(if there is one\) and a public message containing the infoResponse message. \(See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description\)
+
+     ![](./assets/infoResponse_manually.png)
 
 2. obtaining challenge text:  
    To obtain the challenge text, send a payment transaction with again at least the fee amount for the returning challengeTextResponse transaction. This time include the following message:  
