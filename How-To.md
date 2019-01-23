@@ -12,14 +12,11 @@ If you don't want to rely on third party tools \(our IdentityVerificationClient 
    To gather contract informations, paste the following message string into the attached message field of a payment transaction:  
    `{"contract":"IdentityVerification","params":{"type":"infoRequest"}}`  
    Set the recipient to the contract runner account and send a payment transaction with at least the fee amount for the infoResponse message (see [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) why).
-
+   You will get a payment transaction returned including the overpaid amount \(if there is one\) and a public message containing the infoResponse message. \(See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description\)
+   
    ![](./assets/infoRequest_manually.png)
-
-    You will get a payment transaction returned including the overpaid amount \(if there is one\) and a public message containing the infoResponse message. \(See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description\)
-    
-    ![](./assets/returnedPayment.png)
-
-    ![](./assets/infoResponse_manually.png)
+   ![](./assets/returnedPayment.png)
+   ![](./assets/infoResponse_manually.png)
 
 2. **obtaining challenge text:**
    To obtain the challenge text, send a payment transaction with again at least the fee amount for the returning challengeTextResponse transaction. This time include the following message:  
@@ -45,7 +42,7 @@ If you don't want to rely on third party tools \(our IdentityVerificationClient 
    \*\* Ardor Identity Verification Token \*\* a0fkjvcaofrhlboq0lsnpfvnpv8mudogm1353fl3vseug3ihtkv924kmugv7g1g1bel21tt6qkgan3hdcbl9qam8c542euca3dl1v06a8vn0d0fsjalr91vou8vhlc6pgf881r4vprn3uvsg8mpu5rharhpth643  
    \*\* Ardor Identity Verification Token \*\*
 
-4. **posing the token:**
+4. **posting the token:**
    post the token publicly with the online resource type you have specified. 
    
    ![](./assets/tokenPasted_manually.png)
