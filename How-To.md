@@ -129,13 +129,15 @@ After waiting for the response (which can take up to 3 minutes), the text fields
 ### 2. obtaining challenge text:
 To obtain the challenge text, input the account address of the account you're using for the verification process and select the online resource in the Challenge Text tab. Generate the message by clicking on the generate Message button and send it via the send Message button.
 
-![](./assets/challengeTextRequest_tool.png)
+<img src="./assets/challengeTextRequest_tool.png" width="500">
+
 *challenge text request*
 
 ### 3. creating token:
 After the tool received the challgengeTextResponse message successfully, it automatically switch to the Token Generation tab and shows the responded message. The only thing to do is to set the passphrase specified in the challenge text as passphrase of the sending account (if not already set) and hit the generate Token button.
 
-![](./assets/tokenCreation_tool.png)
+<img src="./assets/tokenCreation_tool.png" width="500">
+
 *token generation*
 
 ### 4. posting the token:
@@ -144,8 +146,10 @@ copy the token with the copy button and post it publicly on the online resource 
 ### 5. requesting verification:
 Input the url in the Token Location Url field and generate the generate the accountVerificationRequest message by clicking on the generate message button. Set the amount to at least the contract price amount (50 by default) and send the message with the account specified in the challenge text by clicking on the Send Message button. If the verification process proceed successfully, the property name, the property value and the transaction fullHash of the account property transaction is shown inside the info field. In case of an error, the error message returned from the contract will be shown inside the info field.
 
-![](./assets/accountVerificationRequest_tool.png)
+<img src="./assets/accountVerificationRequest_tool.png" width="500">
+
 *account verification*
 
-![](./assets/underpaidError_tool.png)
+<img src="./assets/underpaidError_tool.png" width="500">
+
 *underpaid error*
