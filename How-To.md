@@ -109,6 +109,7 @@ To obtain the challenge text, input the account address of the account you are u
 
 ### 3. creating token:
 To create the token, input the passphrase of the account specified in the challengeText and click on the generate Token button. The passphrase is never going to leave the tool in any way (validate the code to proof this statement).
+
 <img src="./assets/tokenCreation_creating.png" width="500">
 
 *token creation*
