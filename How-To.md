@@ -133,7 +133,7 @@ copy the token with the copy button and post it publicly on the online resource 
 Input the url in the Token Location Url field and generate the generate the accountVerificationRequest message by clicking on the generate message button. Set the amount to at least the contract price amount (50 by default) and send the message with the account specified in the challenge text by clicking on the Send Message button. If the verification process proceed successfully, the property name, the property value and the transaction fullHash of the account property transaction is shown inside the info field. In case of an error, the error message returned from the contract will be shown inside the info field.
 
 ![](./assets/accountVerificationRequest_tool.png)
-*token generation*
+*account verification*
 
 ![](./assets/underpaidError_tool.png)
 *underpaid error*
