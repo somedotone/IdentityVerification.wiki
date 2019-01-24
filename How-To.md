@@ -9,8 +9,10 @@ You can interact with the IdentityVerification contract in three ways
 If you don't want to rely on third party tools (our IdentityVerificationClient in this case), you can go through the verification process by only using Ardors official web interface. If you don't run an own node, use Jeluridas official [testnet](https://testardor.jelurida.com/index.html) node or the one from [some.one](https://testardor.some.one/index.html). The contract was made with Ardor version 2.2.1. The web interface changed from version 2.2.1 to version 2.2.2. If you're using version 2.2.2 please ignore the Contract Reference field and continue including the messages as shown below. The following steps need to be done manually.
 
 ### 1. (optional) gathering contract informations:
-To gather contract informations, paste the following message string into the attached message field of a payment transaction:  
-`{"contract":"IdentityVerification","params":{"type":"infoRequest"}}`  
+To gather contract informations, paste the following message string into the attached message field of a payment transaction:
+
+`{"contract":"IdentityVerification","params":{"type":"infoRequest"}}`
+  
 Set the recipient to the contract runner account and send a payment transaction with at least the fee amount for the infoResponse message (see [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) why).
 You will get a payment transaction returned including the overpaid amount (if there is one) and a public message containing the infoResponse message. (See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description)
 
