@@ -21,6 +21,7 @@ You will get a payment transaction returned including the overpaid amount (if th
 *received info response*
 
 <img src="./assets/infoResponse_manually.png" width="500">
+
 *info response*
 
 ### 2. obtaining challenge text:
@@ -31,10 +32,12 @@ In response you will get a payment transaction \(including the overpaid price\) 
 `{"signature":"<signature of challenge text>","challengeText":"<challenge text>","type":"challengeTextResponse"}` (See [technical description](https://github.com/somedotone/IdentityVerification/wiki/Technical-Description) for parameter description )  
 Store the message somewhere temporary.
 
+<img src="./assets/challengeTextRequest_manually.png" width="600">
 ![](./assets/challengeTextRequest_manually.png)
 *send challenge text request*
 
-![](./assets/challengeTextResponse_manually.png)
+<img src="./assets/challengeTextResponse_manually.png" width="500">
+
 *encrypted challenge text response*
 
 ### 3. creating token:
