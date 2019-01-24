@@ -2,9 +2,7 @@
 
 You need accounts with linked public keys. Therefore an account must have at least one outgoing transaction.
 
-You can interact with the IdentityVerification contract in three ways:
-- [using ardors offical web interface](#1.-using-ardors-official-web-interface-only)
-- [test](#2.-using.the-identityVerificationClient-tool-for-message-and-token-creation)
+You can interact with the IdentityVerification contract in the following three ways:
 
 ## 1. Using Ardors official web interface only
 
