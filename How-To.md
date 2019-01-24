@@ -21,6 +21,7 @@ You will get a payment transaction returned including the overpaid amount (if th
 *received info response*
 
 ![](./assets/infoResponse_manually.png)
+<img src="./assets/infoResponse_manually.png" width="200">
 *info response*
 
 ### 2. obtaining challenge text:
